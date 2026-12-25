@@ -1,0 +1,6 @@
+{
+  "name": "DOMINO 101",
+  "description": "3D Online Ranked Domino multiplayer game with Firebase Auth, Firestore database, leaderboard, custom rooms, voice chat, and admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

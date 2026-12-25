@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public ranked domino player profile keyed by Telegram ID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "telegramId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "firstName": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastName": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "elo": { "type": "number" },
+        "level": { "type": "string", "maxLength": 10 },
+        "wins": { "type": "number" },
+        "losses": { "type": "number" },
+        "draws": { "type": "number" },
+        "totalGames": { "type": "number" },
+        "winStreak": { "type": "number" },
+        "bestWinStreak": { "type": "number" },
+        "language": { "type": "string", "enum": ["az", "en", "tr"] },
+        "banned": { "type": "boolean" },
+        "banReason": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "telegramId",
+        "username",
+        "elo",
+        "level",
+        "wins",
+        "losses",
+        "draws",
+        "totalGames",
+        "winStreak",
+        "bestWinStreak",
+        "language",
+        "banned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Completed domino match history record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "player1Id": { "type": "string", "maxLength": 128 },
+        "player1Name": { "type": "string", "maxLength": 64 },
+        "player2Id": { "type": "string", "maxLength": 128 },
+        "player2Name": { "type": "string", "maxLength": 64 },
+        "winnerId": { "type": "string", "maxLength": 128 },
+        "winnerName": { "type": "string", "maxLength": 64 },
+        "player1EloChange": { "type": "number" },
+        "player2EloChange": { "type": "number" },
+        "moves": { "type": "number" },
+        "duration": { "type": "number" },
+        "isDraw": { "type": "boolean" },
+        "gameType": { "type": "string", "enum": ["ranked", "private", "bot"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "player1Id",
+        "player1Name",
+        "player2Id",
+        "player2Name",
+        "winnerId",
+        "winnerName",
+        "player1EloChange",
+        "player2EloChange",
+        "moves",
+        "duration",
+        "isDraw",
+        "gameType",
+        "createdAt"
+      ]
+    },
+    "BroadcastMessage": {
+      "title": "BroadcastMessage",
+      "description": "Global announcement sent by admin.",
+      "type": "object",
+      "properties": {
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isActive": { "type": "boolean" },
+        "viewCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["message", "senderId", "isActive", "viewCount", "createdAt", "updatedAt"]
+    },
+    "BroadcastView": {
+      "title": "BroadcastView",
+      "description": "Unique read receipt for a broadcast message.",
+      "type": "object",
+      "properties": {
+        "broadcastId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "viewerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["broadcastId", "viewerId", "createdAt"]
+    },
+    "PlayerReport": {
+      "title": "PlayerReport",
+      "description": "Player-submitted moderation report.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportedId": { "type": "string", "maxLength": 128 },
+        "reportedName": { "type": "string", "maxLength": 64 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedId", "reportedName", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "BugReport": {
+      "title": "BugReport",
+      "description": "Player-submitted bug report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "maxLength": 64 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "language": { "type": "string", "enum": ["az", "en", "tr"] },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "message", "language", "status", "createdAt", "updatedAt"]
+    },
+    "BanRecord": {
+      "title": "BanRecord",
+      "description": "Admin-managed ban record for a Telegram ID.",
+      "type": "object",
+      "properties": {
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetId", "adminId", "reason", "active", "createdAt", "updatedAt"]
+    },
+    "AppServerConfig": {
+      "title": "AppServerConfig",
+      "description": "Runtime Render WebSocket server endpoint configured by admin.",
+      "type": "object",
+      "properties": {
+        "serverUrl": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverUrl", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/players/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Public ranked domino player profiles keyed by Telegram ID."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Completed domino match history."
+    },
+    "/broadcasts/{broadcastId}": {
+      "schema": { "$ref": "#/entities/BroadcastMessage" },
+      "description": "Admin announcements."
+    },
+    "/broadcasts/{broadcastId}/views/{viewerId}": {
+      "schema": { "$ref": "#/entities/BroadcastView" },
+      "description": "Unique view receipts for broadcasts."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PlayerReport" },
+      "description": "Player moderation reports."
+    },
+    "/bug_reports/{bugId}": {
+      "schema": { "$ref": "#/entities/BugReport" },
+      "description": "Player bug reports."
+    },
+    "/bans/{targetId}": {
+      "schema": { "$ref": "#/entities/BanRecord" },
+      "description": "Active player ban records."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppServerConfig" },
+      "description": "Global Render server endpoint configuration."
+    }
+  }
+}

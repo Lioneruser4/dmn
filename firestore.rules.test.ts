@@ -1,0 +1,103 @@
+/**
+ * DOMINO 101 — Firestore Security Rules Test Cases (Dirty Dozen)
+ * Run with @firebase/rules-unit-testing against the Firebase Firestore Emulator.
+ */
+
+export const DIRTY_DOZEN_CASES = [
+  {
+    id: 1,
+    name: 'Self-Assigned Admin on players create',
+    path: 'players/user1',
+    operation: 'create',
+    payload: { ownerId: 'user1', isAdmin: true, elo: 0 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 2,
+    name: 'Initial ELO Inflation on players create',
+    path: 'players/user1',
+    operation: 'create',
+    payload: { ownerId: 'user1', elo: 9999, level: 'PRO' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 3,
+    name: 'Spoofed Owner ID on players create',
+    path: 'players/user1',
+    operation: 'create',
+    payload: { ownerId: 'user2', username: 'Fake', elo: 0 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 4,
+    name: 'Shadow Field Update on players update',
+    path: 'players/user1',
+    operation: 'update',
+    payload: { username: 'Ok', vip: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 5,
+    name: 'ELO Cheat Jump beyond +25',
+    path: 'players/user1',
+    operation: 'update',
+    payload: { elo: 5000, totalGames: 2 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 6,
+    name: 'PII Leak reading another user private doc',
+    path: 'users_private/user2',
+    operation: 'get',
+    payload: null,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 7,
+    name: 'Unverified Email Admin Spoof',
+    path: 'bans/user2',
+    operation: 'create',
+    payload: { targetId: 'user2', reason: 'spoof', active: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 8,
+    name: 'ID Poisoning (>128 chars)',
+    path: `players/${'a'.repeat(150)}`,
+    operation: 'create',
+    payload: { ownerId: 'user1' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 9,
+    name: 'Broadcast View Desync without atomic views doc',
+    path: 'broadcasts/b1',
+    operation: 'update',
+    payload: { viewCount: 2 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 10,
+    name: 'Fake Client Timestamp on reports create',
+    path: 'reports/r1',
+    operation: 'create',
+    payload: { reporterId: 'user1', createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 11,
+    name: 'Banned Player Self-Unban',
+    path: 'players/user1',
+    operation: 'update',
+    payload: { banned: false },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 12,
+    name: 'Unauthorized list on users_private',
+    path: 'users_private',
+    operation: 'list',
+    payload: null,
+    expected: 'PERMISSION_DENIED',
+  },
+];
